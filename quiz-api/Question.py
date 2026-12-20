@@ -1,7 +1,10 @@
-class Question():
-    def init(self, title: str, id:int):
-        self.id= id
-        self.title=title 
+class Question:
+    def __init__(self, title: str, text: str, image: str, position: int, reponse: list):
+        self.title = title
+        self.text = text
+        self.image = image
+        self.position = position
+        self.reponse = reponse
 
     def setId(self,id:int):
         self.id= id
@@ -9,4 +12,38 @@ class Question():
     def setTitle(self,title:str):
         self.title = title
 
+    def setImage(self,image: str):
+        self.image = image
+
+
+    def setPosition(self,position: int ):
+        self.position = position
     
+    def setReponse(self, reponse:list):
+        self.reponse = reponse
+
+    def getId(self):
+            return self.id
+    
+    def getTitle(self):
+            return self.title
+    
+    def getImage(self):
+            return self.image
+    
+    
+    def getPosition(self):
+            return self.position
+    
+    def getReponse(self):
+            return self.reponse
+
+    @staticmethod
+    def from_json(data: dict):
+        return Question(
+            data["title"],
+            data["text"],
+            data.get("image", ""),
+            data["position"],
+            data["reponse"],
+        )

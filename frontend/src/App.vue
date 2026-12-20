@@ -1,7 +1,6 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <HelloWorld />
+  <header class="nav">
+    <RouterLink to="/" class="logo">DUSK</RouterLink>
+  </header>
+  <RouterView />
 </template>

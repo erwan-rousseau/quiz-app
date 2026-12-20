@@ -1,1 +1,6 @@
 venv
+quiz-api.db
+quiz-api.db-journal
+../postman/
+../.postman/
+../sqlite-src-3540100/

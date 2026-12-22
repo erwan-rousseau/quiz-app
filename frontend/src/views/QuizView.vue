@@ -1,3 +1,5 @@
+// Page du quiz
+// Reçoit les questions depuis l'API et envoie les réponses à l'API pour récupérer le score final
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'

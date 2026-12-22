@@ -1,3 +1,4 @@
+// Animation du ticket de cinema
 <script setup>
 import { onMounted, onUnmounted } from 'vue'
 

@@ -1,3 +1,4 @@
+// Animation en charge de la bande jaune qui défile derrière la page d'accueil.
 <template>
   <div class="band" aria-hidden="true"><div class="strip"></div></div>
 </template>

@@ -1,10 +1,12 @@
+// Liste des questions côté admin. 
+// Reçoit un tableau de questions en prop et émet 'select' vers le parent
+// quand une question est sélectionnée.
 <script setup>
 defineProps({ questions: Array })
-defineEmits(['create', 'select'])
+defineEmits(['select'])
 </script>
 
 <template>
-  <button class="main" @click="$emit('create')">Créer une question</button>
   <p v-if="!questions.length">Aucune question pour le moment.</p>
   <ol>
     <li v-for="q in questions" :key="q.id">

@@ -1,3 +1,7 @@
+// Page d'administration du quiz. 
+// Gère la connexion, la déconnexion, l'affichage de la liste des questions, 
+// l'affichage d'une question et l'édition d'une question
+// Reçoit les questions depuis l'API et émet les actions vers l'API
 <script setup>
 import { ref, onMounted } from 'vue'
 import { isLogged, login, logout, getAllQuestions, saveQuestion, deleteQuestion } from '../api'
@@ -11,6 +15,7 @@ const error = ref('')
 const mode = ref('list') // 'list', 'display' ou 'edit'
 const questions = ref([])
 const question = ref(null) // question affichée ou modifiée, null pour une création
+const showPassword = ref(false)
 
 function show(newMode, selected = null) {
   error.value = ''
@@ -70,16 +75,36 @@ onMounted(() => logged.value && run())
   <main class="admin">
     <form v-if="!logged" class="login" @submit.prevent="connect">
       <h1>Administration</h1>
-      <label for="password">Mot de passe</label>
-      <input id="password" v-model="password" type="password" required autofocus>
-      <p class="error" role="alert">{{ error }}</p>
-      <button class="main">Connexion</button>
+      <p class="welcome">Ravie de vous revoir. Veuillez saisir votre mot de passe.</p>
+      <label for="password">Mot de passe <span class="req" aria-hidden="true">*</span></label>
+      <div class="field">
+        <input id="password" v-model="password" :type="showPassword ? 'text' : 'password'"
+               required autofocus>
+        <button type="button" class="eye" @click="showPassword = !showPassword"
+                :aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+          <svg v-if="!showPassword" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+          </svg>
+          <svg v-else viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM2.1 3 1 4.1 18.9 22 20 20.9z"/>
+          </svg>
+        </button>
+      </div>
+      <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <button class="main">Se connecter</button>
     </form>
 
     <template v-else>
       <div class="bar">
-        <h1>Administration</h1>
-        <button @click="disconnect">Déconnexion</button>
+        <div>
+          <h1>Administration</h1>
+          <p class="welcome">Gérez les questions du quiz ci-dessous.</p>
+        </div>
+        <button v-if="mode === 'list'" class="add" @click="show('edit')" aria-label="Créer une question">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/>
+          </svg>
+        </button>
       </div>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
 
@@ -102,12 +127,26 @@ onMounted(() => logged.value && run())
 .admin .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .admin .login { width: min(360px, 100%); margin: 10vh auto 0; }
 .admin .error { min-height: 20px; font-weight: 700; }
+.admin .login .error { margin: 8px 0 10px; }
 .admin label { display: block; margin: 16px 0 6px; font-weight: 700; }
 .admin input:not([type=radio]), .admin textarea { width: 100%; padding: 10px 12px;
   border: 2px solid transparent; border-radius: 8px; background: var(--paper); font: 16px var(--font-text); }
 .admin input:focus, .admin textarea:focus { outline: none; border-color: var(--ink); }
 .admin button { padding: 10px 20px; border: 2px solid var(--ink); border-radius: 10px;
   background: none; color: var(--ink); font: 700 16px var(--font-main); cursor: pointer; }
-.admin button.main { background: var(--ink); color: var(--amber); }
+.admin button.main { margin-top: 16px; background: var(--ink); color: var(--amber); }
 .admin .picture { display: block; max-width: 240px; max-height: 240px; margin: 12px 0; border-radius: 10px; }
+
+.admin .welcome { margin: 6px 0 0; color: var(--ink); }
+.admin .req { color: #d0342c; font-weight: 700; }
+.admin .field { position: relative; }
+.admin .field input { padding-right: 44px; }
+.admin .eye {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  border: 0; background: none; padding: 6px; cursor: pointer;
+  color: var(--ink); display: flex; align-items: center; line-height: 1;
+}
+.admin .add { width: 42px; height: 42px; padding: 0; display: flex;
+  align-items: center; justify-content: center;
+  background: var(--ink); color: var(--amber); border: 0; }
 </style>

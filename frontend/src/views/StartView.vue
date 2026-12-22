@@ -1,3 +1,5 @@
+// Page de démarrage du quiz
+// avec entrée du prénom, animation du ticket et redirection vers le quiz
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'

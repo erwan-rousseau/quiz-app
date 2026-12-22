@@ -1,3 +1,6 @@
+// Liste des questions côté admin. 
+// Reçoit un tableau de questions en prop et émet 'select' vers le parent
+// quand une question est sélectionnée.
 <script setup>
 defineProps({ questions: Array })
 defineEmits(['select'])

@@ -1,3 +1,6 @@
+// Fiche de lecture d'une question côté admin : intitulé, image, 4 réponses
+//     (la bonne en gras), commentaire. Reçoit la question en prop et émet
+//     'edit', 'remove' ou 'back' vers le parent qui gère les actions.
 <script setup>
 defineProps({ question: Object })
 defineEmits(['back', 'edit', 'remove'])

@@ -1,3 +1,7 @@
+// Page d'administration du quiz. 
+// Gère la connexion, la déconnexion, l'affichage de la liste des questions, 
+// l'affichage d'une question et l'édition d'une question
+// Reçoit les questions depuis l'API et émet les actions vers l'API
 <script setup>
 import { ref, onMounted } from 'vue'
 import { isLogged, login, logout, getAllQuestions, saveQuestion, deleteQuestion } from '../api'

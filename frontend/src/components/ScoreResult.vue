@@ -1,3 +1,5 @@
+// Page de résultat après le quiz. 
+// Affiche le score du joueur et son rang dans le classement avec l'étoile
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { getScores } from '../api'

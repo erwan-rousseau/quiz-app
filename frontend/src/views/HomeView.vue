@@ -1,3 +1,7 @@
+// Page d'accueil du quiz
+// Affiche le titre, la description, le call to action
+// Affiche un aperçu de la question pour donner envie de jouer
+// et un classement des meilleurs scores
 <script setup>
 import BestScores from '../components/BestScores.vue'
 import FilmStrip from '../components/FilmStrip.vue'

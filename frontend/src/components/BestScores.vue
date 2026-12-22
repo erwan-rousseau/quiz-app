@@ -1,3 +1,8 @@
+// Page dédiée au classement des meilleurs scores. Les scores sont récupérés depuis l'API
+// Charge en parallèle le nombre total de questions (getSize) et tous les
+// scores (getScores) au montage. rankOf gère les ex æquo : deux scores
+// égaux ont le même rang. Affiche un message si le classement est vide
+// ou indisponible.
 <script setup>
 import { ref, onMounted } from 'vue'
 import { getSize, getScores } from '../api'

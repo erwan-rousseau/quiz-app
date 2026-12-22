@@ -1,3 +1,4 @@
+// Page principale de l'application
 <script setup>
 import { useRoute, useRouter } from 'vue-router'
 import { isLogged, logout } from './api'

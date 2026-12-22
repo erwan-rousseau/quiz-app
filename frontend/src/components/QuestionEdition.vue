@@ -1,3 +1,5 @@
+// Formulaire d'édit d'une question côté admin
+// Reçoit la question à éditer en prop
 <script setup>
 import { ref } from 'vue'
 

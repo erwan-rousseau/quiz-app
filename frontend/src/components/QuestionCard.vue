@@ -1,3 +1,5 @@
+// Affichage type de la carte, donc de la question côté quiz
+// numéro, intitulé, citation, 4 réponses
 <script setup>
 defineProps({ counter: String, title: String, quote: String, answers: Array, selected: Number })
 </script>

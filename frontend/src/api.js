@@ -1,4 +1,6 @@
 // Sans VITE_API_URL, on utilise les questions de test ci-dessous
+import { ref } from 'vue'
+
 const API = import.meta.env.VITE_API_URL
 
 const q = (position, title, text, answers, good) => ({
@@ -55,8 +57,15 @@ export async function getScores(playerName, score) {
 
 const TOKEN = 'dusk-admin-token'
 
-export const isLogged = () => Boolean(localStorage.getItem(TOKEN))
-export const logout = () => localStorage.removeItem(TOKEN)
+// état réactif partagé : le header réagit dès la connexion/déconnexion
+export const logged = ref(Boolean(localStorage.getItem(TOKEN)))
+
+export const isLogged = () => logged.value
+
+export const logout = () => {
+  localStorage.removeItem(TOKEN)
+  logged.value = false
+}
 
 export async function login(password) {
   const { token } = await call('/login', {
@@ -65,6 +74,7 @@ export async function login(password) {
     body: JSON.stringify({ password }),
   })
   localStorage.setItem(TOKEN, token)
+  logged.value = true
 }
 
 // requête protégée : on joint le token reçu à la connexion

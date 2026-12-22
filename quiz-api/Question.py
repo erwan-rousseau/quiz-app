@@ -40,10 +40,23 @@ class Question:
 
     @staticmethod
     def from_json(data: dict):
+        # une seule bonne réponse par question
+        if sum(1 for r in data["possibleAnswers"] if r["isCorrect"]) != 1:
+            raise ValueError("Il faut exactement une bonne réponse")
         return Question(
             data["title"],
             data["text"],
             data.get("image", ""),
-            data["position"],
-            data["reponse"],
+            int(data["position"]),
+            data["possibleAnswers"],
         )
+
+    def to_json(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "text": self.text,
+            "image": self.image,
+            "position": self.position,
+            "possibleAnswers": self.reponse,
+        }

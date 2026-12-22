@@ -1,10 +1,11 @@
 class Question:
-    def __init__(self, title: str, text: str, image: str, position: int, reponse: list):
+    def __init__(self, title: str, text: str, image: str, position: int, reponse: list, comment: str = ""):
         self.title = title
         self.text = text
         self.image = image
         self.position = position
         self.reponse = reponse
+        self.comment = comment
 
     def setId(self,id:int):
         self.id= id
@@ -49,6 +50,7 @@ class Question:
             data.get("image", ""),
             int(data["position"]),
             data["possibleAnswers"],
+            data.get("comment") or "",
         )
 
     def to_json(self):
@@ -59,4 +61,5 @@ class Question:
             "image": self.image,
             "position": self.position,
             "possibleAnswers": self.reponse,
+            "comment": self.comment,
         }

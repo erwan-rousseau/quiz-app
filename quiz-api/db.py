@@ -34,9 +34,14 @@ def create_tables():
             title TEXT NOT NULL,
             text TEXT NOT NULL,
             image TEXT,
-            position INTEGER NOT NULL
+            position INTEGER NOT NULL,
+            comment TEXT
         )
     """)
+    # base créée avant l'ajout des commentaires : on ajoute la colonne sans perdre les questions
+    columns = [c["name"] for c in cur.execute("PRAGMA table_info(questions)")]
+    if "comment" not in columns:
+        cur.execute("ALTER TABLE questions ADD COLUMN comment TEXT")
     cur.execute("""
         CREATE TABLE IF NOT EXISTS reponses (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -73,8 +78,8 @@ def insert_question(question):
     cur.execute("UPDATE questions SET position = position + 1 WHERE position >= ?",
                 (question.position,))
     cur.execute(
-        "INSERT INTO questions (title, text, image, position) VALUES (?, ?, ?, ?)",
-        (question.title, question.text, question.image, question.position),
+        "INSERT INTO questions (title, text, image, position, comment) VALUES (?, ?, ?, ?, ?)",
+        (question.title, question.text, question.image, question.position, question.comment),
     )
     question_id = cur.lastrowid
     insert_reponses(cur, question_id, question.reponse)
@@ -96,7 +101,8 @@ def row_to_question(conn, row):
         "SELECT text, isCorrect FROM reponses WHERE question_id = ? ORDER BY id",
         (row["id"],)).fetchall()
     reponses = [{"text": r["text"], "isCorrect": bool(r["isCorrect"])} for r in rows]
-    question = Question(row["title"], row["text"], row["image"], row["position"], reponses)
+    question = Question(row["title"], row["text"], row["image"], row["position"], reponses,
+                        row["comment"] or "")
     question.setId(row["id"])
     return question
 
@@ -137,8 +143,8 @@ def update_question(old, question):
         # elle descend : celles qu'elle dépasse avancent d'un cran
         cur.execute("UPDATE questions SET position = position - 1 WHERE position > ? AND position <= ?",
                     (old.position, question.position))
-    cur.execute("UPDATE questions SET title = ?, text = ?, image = ?, position = ? WHERE id = ?",
-                (question.title, question.text, question.image, question.position, old.id))
+    cur.execute("UPDATE questions SET title = ?, text = ?, image = ?, position = ?, comment = ? WHERE id = ?",
+                (question.title, question.text, question.image, question.position, question.comment, old.id))
     cur.execute("DELETE FROM reponses WHERE question_id = ?", (old.id,))
     insert_reponses(cur, old.id, question.reponse)
     conn.commit()

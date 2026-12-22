@@ -15,6 +15,7 @@ const form = ref({
   title: old?.title ?? '',
   text: old?.text ?? '',
   image: old?.image ?? '',
+  comment: old?.comment ?? '',
 })
 const answers = ref([0, 1, 2, 3].map((i) => old?.possibleAnswers[i]?.text ?? ''))
 const good = ref(old ? old.possibleAnswers.findIndex((a) => a.isCorrect) : 0)
@@ -74,6 +75,9 @@ function save() {
         <input v-model.trim="answers[i]" :aria-label="`Intitulé de la réponse ${'ABCD'[i]}`" required>
       </div>
     </fieldset>
+
+    <label for="comment">Commentaire affiché après la réponse (facultatif)</label>
+    <textarea id="comment" v-model.trim="form.comment" rows="4"></textarea>
 
     <div class="actions">
       <button class="main">Enregistrer</button>

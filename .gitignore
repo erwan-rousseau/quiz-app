@@ -1,3 +1,4 @@
 postman/
 .postman/
 sqlite-src-3540100/
+__pycache__/

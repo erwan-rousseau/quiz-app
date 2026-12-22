@@ -1,0 +1,21 @@
+:root {
+  --amber: #F9AB41;
+  --ink: #111111;
+  --paper: #FFFFFF;
+  --font-logo: 'Limelight', serif;
+  --font-main: 'Courier Prime', Courier, monospace;
+  --font-text: 'DM Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--amber);
+  color: var(--ink);
+  font-family: var(--font-text);
+}
+
+.nav { padding: 16px clamp(20px, 5vw, 64px); }
+.logo { font-family: var(--font-logo); font-size: 28px; color: var(--ink); text-decoration: none; }

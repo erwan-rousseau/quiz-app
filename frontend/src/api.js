@@ -1,0 +1,51 @@
+// Sans VITE_API_URL, on utilise les questions de test ci-dessous
+const API = import.meta.env.VITE_API_URL
+
+const q = (position, title, text, answers, good) => ({
+  position, title, text, image: '/images/affiche.jpg',
+  possibleAnswers: answers.map((a, i) => ({ text: a, isCorrect: i === good })),
+})
+
+const fake = [
+  q(1, 'De quel film vient cette réplique culte ?', '« Tu étais l’élu, c’était toi ! »',
+    ['Matrix', 'Retour vers le futur', 'Dune 2', 'Star Wars : La Revanche des Sith'], 3),
+  q(2, 'Qui a réalisé ce film ?', 'Pulp Fiction',
+    ['Scorsese', 'Tarantino', 'Spielberg', 'Nolan'], 1),
+  q(3, 'Qui joue Jack dans ce film ?', 'Titanic',
+    ['Brad Pitt', 'Johnny Depp', 'Tom Cruise', 'Leonardo DiCaprio'], 3),
+]
+
+async function call(path, options) {
+  const res = await fetch(API + path, options)
+  if (!res.ok) throw new Error(res.status)
+  return res.json()
+}
+
+export async function getSize() {
+  return API ? (await call('/quiz-info')).size : fake.length
+}
+
+export async function getQuestion(position) {
+  return API ? call(`/questions?position=${position}`) : fake[position - 1]
+}
+
+// answers : numéro (1 à 4) de la réponse choisie pour chaque question
+export async function sendAnswers(playerName, answers) {
+  if (!API) {
+    const score = answers.filter((a, i) => fake[i].possibleAnswers[a - 1].isCorrect).length
+    return { playerName, score }
+  }
+  return call('/participations', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ playerName, answers }),
+  })
+}
+
+// classement, du meilleur score au moins bon
+export async function getScores(playerName, score) {
+  if (API) return (await call('/quiz-info')).scores
+  const others = [['Alex', 3], ['Sam', 2], ['Lina', 1], ['Noé', 1], ['Maya', 0]]
+    .map(([name, points]) => ({ playerName: name, score: points }))
+  return [...others, { playerName, score }].sort((a, b) => b.score - a.score)
+}

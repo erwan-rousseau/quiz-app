@@ -1,0 +1,8 @@
+venv
+__pycache__
+*.db
+*.db-journal
+*.code-workspace
+.idea
+.vscode
+.DS_Store

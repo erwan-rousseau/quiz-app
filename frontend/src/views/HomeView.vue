@@ -24,7 +24,7 @@ const preview = {
       <h1 class="title">DUSK</h1>
       <p class="tagline">Connais-tu vraiment tes classiques ?</p>
       <p class="desc">10 questions, 4 réponses, une seule bonne. Tente ta chance et vois si tu entres dans le classement des meilleurs cinéphiles.</p>
-      <button class="cta" type="button">Participer</button>
+      <RouterLink to="/start" class="cta">Participer</RouterLink>
     </section>
   </main>
 </template>
@@ -56,7 +56,7 @@ const preview = {
 .desc { line-height: 1.6; max-width: 46ch; margin: 0 0 26px; }
 .cta { font-family: var(--font-main); font-weight: 700; font-size: 18px; letter-spacing: .14em;
   text-transform: uppercase; background: var(--ink); color: var(--amber); border: 0;
-  border-radius: 14px; padding: 18px 34px; cursor: pointer; transition: transform .15s; }
+  border-radius: 14px; padding: 18px 34px; cursor: pointer; transition: transform .15s; display: inline-block; text-decoration: none; }
 .cta:hover { transform: translateY(-3px); }
 @media (max-width: 780px) { .home { grid-template-columns: 1fr; } .stage { order: 2; } }
 @media (prefers-reduced-motion: reduce) { .poster, .q { animation: none; } }

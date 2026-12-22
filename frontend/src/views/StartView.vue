@@ -2,10 +2,12 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import FilmStrip from '../components/FilmStrip.vue'
+import TicketAnimation from '../components/TicketAnimation.vue'
 
 const router = useRouter()
 const name = ref('')
 const error = ref('')
+const showTicket = ref(false)
 
 function start() {
   const playerName = name.value.trim()
@@ -14,14 +16,14 @@ function start() {
     return
   }
   sessionStorage.setItem('playerName', playerName)
-  router.push('/quiz')
+  showTicket.value = true
 }
 </script>
 
 <template>
   <main class="start">
     <FilmStrip />
-
+    <TicketAnimation v-if="showTicket" :name="name.trim()" @done="router.push('/quiz')" />
     <form class="content" @submit.prevent="start">
       <h1 class="title">DUSK</h1>
       <label class="question" for="name">Qui entre en salle ?</label>

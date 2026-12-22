@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Les débuts de Spielberg",
+    "text": "Quel est le premier long métrage sorti au cinéma de Steven Spielberg?",
+    "image": "",
+    "position": 1,
+    "possibleAnswers": [
+      {
+        "text": "Duel",
+        "isCorrect": false
+      },
+      {
+        "text": "Jurassic Park",
+        "isCorrect": false
+      },
+      {
+        "text": "Sugarland Express",
+        "isCorrect": true
+      },
+      {
+        "text": "Les Dents de la Mer",
+        "isCorrect": false
+      }
+    ],
+    "comment": "Le piège était Duel : sorti en 1971, avant les trois autres, c'est un téléfilm, réalisé pour la télévision américaine.\nSugarland Express (1974) est donc son premier long métrage tourné pour le cinéma. Ont suivi Les Dents de la mer (1975), son premier immense succès, puis Jurassic Park (1993)."
+  },
+  {
+    "title": "Le jargon du cinéma",
+    "text": "Qu'est-ce que l'étalonnage ?",
+    "image": "",
+    "position": 2,
+    "possibleAnswers": [
+      {
+        "text": "La sélection des scènes officielles",
+        "isCorrect": false
+      },
+      {
+        "text": "Le traitement des couleurs et de la lumière des plans",
+        "isCorrect": true
+      },
+      {
+        "text": "La synchronisation du son à l'image",
+        "isCorrect": false
+      },
+      {
+        "text": "Le réglage de la netteté de l'objectif avant chaque prise",
+        "isCorrect": false
+      }
+    ],
+    "comment": "L'étalonnage est un processus qui se fait lors du montage. Il permet d'harmoniser les couleurs, la lumière et le contraste des plans. Cela permet aux scènes d'être cohérentes entre elles et de donner une ambiance au film. \nLes autres réponses font aussi parties du processus d'un film."
+  },
+  {
+    "title": "À l'autre bout de la galaxie",
+    "text": "Comment s'appelle le méchant dans Star Wars ?",
+    "image": "",
+    "position": 3,
+    "possibleAnswers": [
+      {
+        "text": "Voldemort",
+        "isCorrect": false
+      },
+      {
+        "text": "Gargamel",
+        "isCorrect": false
+      },
+      {
+        "text": "Dark Vador",
+        "isCorrect": true
+      },
+      {
+        "text": "Luke Skywalker",
+        "isCorrect": false
+      }
+    ],
+    "comment": "Il s'agit bien de Dark Vador aka Anakin Skywalker. Luke Skywalker est son fils. Voldemort est le méchant dans Harry Potter et Gargamel dans Les Schtroumpfs."
+  },
+  {
+    "title": "Voyage, Voyage !",
+    "text": "Qu'est qu'un travelling ?",
+    "image": "",
+    "position": 4,
+    "possibleAnswers": [
+      {
+        "text": "Le fait de tourner un film à l'étranger",
+        "isCorrect": false
+      },
+      {
+        "text": "La création d'une langue fictive pour un film",
+        "isCorrect": false
+      },
+      {
+        "text": "Le nom d'un appareil",
+        "isCorrect": false
+      },
+      {
+        "text": "Un mouvement de caméra",
+        "isCorrect": true
+      }
+    ],
+    "comment": "Le travelling est un mouvement de caméra qui est soit latéral soit d'avant/ arrière, ou bien les deux combinés."
+  },
+  {
+    "title": "Un duo du cinéma français",
+    "text": "Qui est le partenaire de jeu de Louis de Funès dans La Grande Vadrouille ?",
+    "image": "",
+    "position": 5,
+    "possibleAnswers": [
+      {
+        "text": "Coluche",
+        "isCorrect": false
+      },
+      {
+        "text": "Bourvil",
+        "isCorrect": true
+      },
+      {
+        "text": "Fernandel",
+        "isCorrect": false
+      },
+      {
+        "text": "Jean Gabin",
+        "isCorrect": false
+      }
+    ],
+    "comment": "C'est bien Bourvil le partenaire de jeu de de Funès dans La Grande Vadrouille. Coluche a aussi été en duo avec lui mais dans le film L'Aile ou la Cuisse.\nFernandel est connu pour avoir joué dans La Vache et le Prisonnier.\nEt enfin, Jean Gabin est un acteur français qui a joué Le Quai des brumes."
+  },
+  {
+    "title": "L'acolyte de Raiponce",
+    "text": "Quel est l'animal de compagnie de Raiponce ?",
+    "image": "",
+    "position": 6,
+    "possibleAnswers": [
+      {
+        "text": "Un caméléon",
+        "isCorrect": true
+      },
+      {
+        "text": "Un raton laveur",
+        "isCorrect": false
+      },
+      {
+        "text": "Un pigeon",
+        "isCorrect": false
+      },
+      {
+        "text": "Un poisson rouge",
+        "isCorrect": false
+      }
+    ],
+    "comment": "Dans le dessin animé Raiponce est accompagnée de Pascal, son caméléon."
+  }
+]

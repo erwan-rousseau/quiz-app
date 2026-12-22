@@ -85,11 +85,19 @@ export async function getAllQuestions() {
   return Promise.all(Array.from({ length: size }, (_, i) => getQuestion(i + 1)))
 }
 
+// recopie les questions dans questions.json, le fichier partagé avec Git ;
+// la question est déjà enregistrée, donc un échec ici ne bloque pas l'admin
+const exportQuestions = () => adminCall('/questions/export', 'POST')
+  .catch((e) => console.warn('questions.json non mis à jour', e))
+
 // une question qui a déjà un id est modifiée, sinon elle est créée
-export function saveQuestion(question) {
-  return question.id
-    ? adminCall(`/questions/${question.id}`, 'PUT', question)
-    : adminCall('/questions', 'POST', question)
+export async function saveQuestion(question) {
+  if (question.id) await adminCall(`/questions/${question.id}`, 'PUT', question)
+  else await adminCall('/questions', 'POST', question)
+  await exportQuestions()
 }
 
-export const deleteQuestion = (id) => adminCall(`/questions/${id}`, 'DELETE')
+export async function deleteQuestion(id) {
+  await adminCall(`/questions/${id}`, 'DELETE')
+  await exportQuestions()
+}

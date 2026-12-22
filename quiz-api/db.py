@@ -1,3 +1,4 @@
+import json
 import sqlite3
 import os
 from datetime import datetime
@@ -5,6 +6,7 @@ from datetime import datetime
 from Question import Question
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "quiz-api.db")
+QUESTIONS_PATH = os.path.join(os.path.dirname(__file__), "questions.json")
 
 
 def get_connection():
@@ -28,6 +30,7 @@ def create_tables():
     #Crée les tables qui n'existent pas encore, sans toucher aux données.
     conn = get_connection()
     cur = conn.cursor()
+    new_db = cur.execute("SELECT 1 FROM sqlite_master WHERE name = 'questions'").fetchone() is None
     cur.execute("""
         CREATE TABLE IF NOT EXISTS questions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -61,6 +64,31 @@ def create_tables():
     """)
     conn.commit()
     conn.close()
+    # base toute neuve (nouveau container, nouveau PC) : on y met les questions du quiz
+    if new_db:
+        load_questions()
+
+
+def load_questions():
+    """Ajoute les questions de questions.json dans la base."""
+    if not os.path.exists(QUESTIONS_PATH):
+        return
+    with open(QUESTIONS_PATH, encoding="utf-8") as f:
+        for data in json.load(f):
+            insert_question(Question.from_json(data))
+
+
+def save_questions():
+    """Copie les questions de la base dans questions.json. Renvoie leur nombre."""
+    questions = [q.to_json() for q in get_all_questions()]
+    if not questions:
+        return 0  # base vide : on garde le fichier existant
+    for q in questions:
+        del q["id"]  # la nouvelle base donnera ses propres id
+    with open(QUESTIONS_PATH, "w", encoding="utf-8") as f:
+        json.dump(questions, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    return len(questions)
 
 
 def insert_reponses(cur, question_id, reponses):

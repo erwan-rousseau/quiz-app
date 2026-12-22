@@ -114,6 +114,16 @@ def DeleteAllQuestions():
     return '', 204
 
 
+# appelée par l'admin du site après chaque changement (pas par les tests Postman,
+# sinon leurs questions remplaceraient celles du quiz)
+@app.route('/questions/export', methods=['POST'])
+def ExportQuestions():
+    if not check_auth():
+        return 'Unauthorized', 401
+    db.save_questions()
+    return '', 204
+
+
 @app.route('/participations', methods=['POST'])
 def AddParticipation():
     payload = request.get_json()

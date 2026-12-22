@@ -27,7 +27,6 @@ const preview = {
       <p class="desc">10 questions, 4 réponses, une seule bonne. Tente ta chance et vois si tu entres dans le classement des meilleurs cinéphiles.</p>
       <RouterLink to="/start" class="cta">Participer</RouterLink>
     </section>
-
     <BestScores class="scores" />
   </main>
 </template>
@@ -35,7 +34,7 @@ const preview = {
 <style scoped>
 .home { position: relative; min-height: calc(100vh - 70px); display: grid;
   grid-template-columns: 1.05fr 1fr; align-items: center; gap: 24px;
-  padding: 24px clamp(20px, 5vw, 64px); overflow: hidden; }
+  padding: 24px clamp(20px, 5vw, 64px) 0; overflow: hidden; }
 .stage { position: relative; z-index: 1; height: 520px; }
 .stage:hover .poster {
   transform: rotate(4deg) translateY(-10px) scale(1.03);
@@ -61,7 +60,7 @@ const preview = {
   text-transform: uppercase; background: var(--ink); color: var(--amber); border: 0;
   border-radius: 14px; padding: 18px 34px; cursor: pointer; transition: transform .15s; display: inline-block; text-decoration: none; }
 .cta:hover { transform: translateY(-3px); }
-.scores { grid-column: 1 / -1; }
+.scores { grid-column: 1 / -1; margin-top: 72px; }
 @media (max-width: 780px) { .home { grid-template-columns: minmax(0, 1fr); } .scores { order: 1; } .stage { order: 2; } }
 @media (prefers-reduced-motion: reduce) { .poster, .q { animation: none; } }
 </style>

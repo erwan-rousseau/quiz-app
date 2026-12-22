@@ -248,5 +248,130 @@
       }
     ],
     "comment": ""
+  },
+  {
+    "title": "Le Château ambulant",
+    "text": "Comment s'appelle le château de Howl ?",
+    "image": "",
+    "position": 11,
+    "possibleAnswers": [
+      {
+        "text": "Une cabane en bois ordinaire",
+        "isCorrect": false
+      },
+      {
+        "text": "Une forteresse de pierre",
+        "isCorrect": false
+      },
+      {
+        "text": "Une construction qui marche sur des pattes mécaniques",
+        "isCorrect": true
+      },
+      {
+        "text": "Un navire volant",
+        "isCorrect": false
+      }
+    ],
+    "comment": "Le château de Howl se déplace sur de grandes pattes mécaniques dans les terres."
+  },
+  {
+    "title": "Coraline",
+    "text": "Quel est le titre original du film Coraline, et pourquoi ce jeu de mots ?",
+    "image": "",
+    "position": 12,
+    "possibleAnswers": [
+      {
+        "text": "\"Caroline\", en hommage à la grand-mère de l'auteur",
+        "isCorrect": true
+      },
+      {
+        "text": "\"Coraline\", un mot-valise entre \"corail\" et \"line\", pour la mer",
+        "isCorrect": false
+      },
+      {
+        "text": "\"Coraline\", jeu de mots entre \"Coral\" (corail) et \"Choral\" (choral), comme une bande-son ✓ bonne réponse",
+        "isCorrect": false
+      },
+      {
+        "text": "\"Coraline\", prénom choisi au hasard par Neil Gaiman",
+        "isCorrect": false
+      }
+    ],
+    "comment": "Le film est tiré du roman de Neil Gaiman. Le prénom \"Coraline\" est un jeu de mots du personnage qui corrige les gens qui l'appellent \"Caroline\". Difficile de trouver plus simple, mais ce détail surprend souvent !"
+  },
+  {
+    "title": "Coraline",
+    "text": "Quel est le métier des parents de Coraline dans l'autre monde ?",
+    "image": "",
+    "position": 13,
+    "possibleAnswers": [
+      {
+        "text": "Ils cuisinent des plats délicieux toute la journée",
+        "isCorrect": false
+      },
+      {
+        "text": "Ils travaillent au théâtre",
+        "isCorrect": false
+      },
+      {
+        "text": "Ils jouent et s'occupent d'elle en permanence",
+        "isCorrect": true
+      },
+      {
+        "text": "Ils sont jardiniers",
+        "isCorrect": false
+      }
+    ],
+    "comment": "Dans l'autre monde, les \"autres parents\" n'ont pas de vrai métier : ils existent uniquement pour s'occuper de Coraline et lui donner tout ce qu'elle veut, ce qui est justement suspect. Autre détail difficile : ils ont des boutons à la place des yeux."
+  },
+  {
+    "title": "Peau d'Âne",
+    "text": "Qui a réalisé le film Peau d'Âne de 1970 ?",
+    "image": "",
+    "position": 14,
+    "possibleAnswers": [
+      {
+        "text": "Jean Cocteau",
+        "isCorrect": false
+      },
+      {
+        "text": "Jacques Demy",
+        "isCorrect": true
+      },
+      {
+        "text": "René Clair",
+        "isCorrect": false
+      },
+      {
+        "text": "Agnès Varda",
+        "isCorrect": false
+      }
+    ],
+    "comment": "Jacques Demy, réalisateur des Parapluies de Cherbourg, a signé ce film musical avec Catherine Deneuve dans le rôle principal, sur des musiques de Michel Legrand. Un classique du cinéma français."
+  },
+  {
+    "title": "Les Noces funèbres",
+    "text": "Quel studio d'animation est à l'origine du film Les Noces funèbres ?",
+    "image": "",
+    "position": 15,
+    "possibleAnswers": [
+      {
+        "text": "Pixar",
+        "isCorrect": false
+      },
+      {
+        "text": "Les Studios de Disney",
+        "isCorrect": false
+      },
+      {
+        "text": "Laika",
+        "isCorrect": true
+      },
+      {
+        "text": "DreamWorks",
+        "isCorrect": false
+      }
+    ],
+    "comment": "Les Noces funèbres (2005) est un film de Tim Burton produit par Laika, le studio d'animation en stop-motion connu aussi pour Coraline et Kubo. C'est d'ailleurs un point commun entre les deux films : tous deux utilisent la technique de la stop-motion, image par image."
   }
 ]

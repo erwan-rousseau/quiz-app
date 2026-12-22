@@ -7,7 +7,9 @@ import jwt_utils
 import db
 from Question import Question
 
+# Création de l'application Flask
 app = Flask(__name__)
+# Autorise les requêtes venant d'un autre domaine/port (nécessaire pour que le front puisse appeler l'API)
 CORS(app)
 
 # Créer les tables manquantes au lancement (le fichier peut exister mais être vide, avec Docker)
@@ -15,7 +17,6 @@ db.create_tables()
 
 
 def check_auth():
-    #Vérifie l'en-tête Authorization: Bearer <token>. Renvoie True si le token est valide.
     header = request.headers.get('Authorization')
     if not header or not header.startswith("Bearer "):
         return False
@@ -26,17 +27,20 @@ def check_auth():
         return False
 
 
+# Route de test : permet de vérifier que le serveur tourne
 @app.route('/')
 def hello_world():
     x = 'world'
     return f"Hello, {x}"
 
 
+# Infos générales du quiz : nombre de questions et liste des scores
 @app.route('/quiz-info', methods=['GET'])
 def GetQuizInfo():
     return {"size": db.count_questions(), "scores": db.get_scores()}, 200
 
 
+# Connexion de l'administrateur : renvoie un token JWT si le mot de passe est bon
 @app.route('/login', methods=['POST'])
 def PostLogin():
     payload = request.get_json()
@@ -48,13 +52,16 @@ def PostLogin():
         return 'Unauthorized', 401
 
 
+# Ajouter une question (réservé à l'admin)
 @app.route('/questions', methods=['POST'])
 def AddQuestion():
     if not check_auth():
         return 'Unauthorized', 401
     try:
+        # Transforme le JSON reçu en objet Question
         question = Question.from_json(request.get_json())
     except (KeyError, TypeError, ValueError):
+        # Un champ manque ou a un mauvais type
         return 'Bad request', 400
     if not 1 <= question.position <= db.count_questions() + 1:
         return 'Bad request', 400
@@ -62,6 +69,7 @@ def AddQuestion():
     return {"id": question_id}, 200
 
 
+# Récupérer une question à partir de sa position (ex : /questions?position=2)
 @app.route('/questions', methods=['GET'])
 def GetQuestionByPosition():
     question = db.get_question_by_position(request.args.get('position', type=int))
@@ -70,6 +78,7 @@ def GetQuestionByPosition():
     return question.to_json(), 200
 
 
+# Récupérer une question à partir de son id (ex : /questions/3)
 @app.route('/questions/<int:question_id>', methods=['GET'])
 def GetQuestionById(question_id):
     question = db.get_question_by_id(question_id)
@@ -78,6 +87,7 @@ def GetQuestionById(question_id):
     return question.to_json(), 200
 
 
+# Modifier une question existante (réservé à l'admin)
 @app.route('/questions/<int:question_id>', methods=['PUT'])
 def UpdateQuestion(question_id):
     if not check_auth():
@@ -95,6 +105,7 @@ def UpdateQuestion(question_id):
     return '', 204
 
 
+# Supprimer une question (réservé à l'admin)
 @app.route('/questions/<int:question_id>', methods=['DELETE'])
 def DeleteQuestion(question_id):
     if not check_auth():
@@ -106,6 +117,7 @@ def DeleteQuestion(question_id):
     return '', 204
 
 
+# Supprimer toutes les questions (réservé à l'admin)
 @app.route('/questions/all', methods=['DELETE'])
 def DeleteAllQuestions():
     if not check_auth():
@@ -116,6 +128,7 @@ def DeleteAllQuestions():
 
 # appelée par l'admin du site après chaque changement (pas par les tests Postman,
 # sinon leurs questions remplaceraient celles du quiz)
+# Sauvegarde les questions actuelles pour pouvoir les restaurer plus tard
 @app.route('/questions/export', methods=['POST'])
 def ExportQuestions():
     if not check_auth():
@@ -124,10 +137,10 @@ def ExportQuestions():
     return '', 204
 
 
+# Enregistrer la participation d'un joueur et calculer son score (route publique, sans token)
 @app.route('/participations', methods=['POST'])
 def AddParticipation():
     payload = request.get_json()
-    # la doc dit player_name, les tests et le front envoient playerName
     player_name = payload.get('playerName') or payload.get('player_name')
     answers = payload.get('answers')
     questions = db.get_all_questions()
@@ -142,6 +155,7 @@ def AddParticipation():
     return {"answersSummaries": summaries, "playerName": player_name, "score": score}, 200
 
 
+# Supprimer toutes les participations (réservé à l'admin)
 @app.route('/participations/all', methods=['DELETE'])
 def DeleteAllParticipations():
     if not check_auth():
@@ -150,6 +164,7 @@ def DeleteAllParticipations():
     return '', 204
 
 
+# Recréer la base de données à zéro (réservé à l'admin)
 @app.route('/rebuild-db', methods=['POST'])
 def RebuildDb():
     if not check_auth():
@@ -158,5 +173,6 @@ def RebuildDb():
     return 'Ok', 200
 
 
+# Lance le serveur uniquement si on exécute ce fichier directement (python app.py)
 if __name__ == "__main__":
     app.run()

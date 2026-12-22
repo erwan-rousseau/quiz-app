@@ -1,4 +1,5 @@
 <script setup>
+import BestScores from '../components/BestScores.vue'
 import FilmStrip from '../components/FilmStrip.vue'
 import QuestionCard from '../components/QuestionCard.vue'
 
@@ -26,6 +27,8 @@ const preview = {
       <p class="desc">10 questions, 4 réponses, une seule bonne. Tente ta chance et vois si tu entres dans le classement des meilleurs cinéphiles.</p>
       <RouterLink to="/start" class="cta">Participer</RouterLink>
     </section>
+
+    <BestScores class="scores" />
   </main>
 </template>
 
@@ -58,6 +61,7 @@ const preview = {
   text-transform: uppercase; background: var(--ink); color: var(--amber); border: 0;
   border-radius: 14px; padding: 18px 34px; cursor: pointer; transition: transform .15s; display: inline-block; text-decoration: none; }
 .cta:hover { transform: translateY(-3px); }
-@media (max-width: 780px) { .home { grid-template-columns: 1fr; } .stage { order: 2; } }
+.scores { grid-column: 1 / -1; }
+@media (max-width: 780px) { .home { grid-template-columns: minmax(0, 1fr); } .scores { order: 1; } .stage { order: 2; } }
 @media (prefers-reduced-motion: reduce) { .poster, .q { animation: none; } }
 </style>

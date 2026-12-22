@@ -47,7 +47,8 @@ export async function getScores(playerName, score) {
   if (API) return (await call('/quiz-info')).scores
   const others = [['Alex', 3], ['Sam', 2], ['Lina', 1], ['Noé', 1], ['Maya', 0]]
     .map(([name, points]) => ({ playerName: name, score: points }))
-  return [...others, { playerName, score }].sort((a, b) => b.score - a.score)
+  const all = playerName ? [...others, { playerName, score }] : others
+  return all.sort((a, b) => b.score - a.score)
 }
 
 // ---------- Administration ----------

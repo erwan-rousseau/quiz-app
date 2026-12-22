@@ -49,3 +49,46 @@ export async function getScores(playerName, score) {
     .map(([name, points]) => ({ playerName: name, score: points }))
   return [...others, { playerName, score }].sort((a, b) => b.score - a.score)
 }
+
+// ---------- Administration ----------
+
+const TOKEN = 'dusk-admin-token'
+
+export const isLogged = () => Boolean(localStorage.getItem(TOKEN))
+export const logout = () => localStorage.removeItem(TOKEN)
+
+export async function login(password) {
+  const { token } = await call('/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password }),
+  })
+  localStorage.setItem(TOKEN, token)
+}
+
+// requête protégée : on joint le token reçu à la connexion
+async function adminCall(path, method, body) {
+  const res = await fetch(API + path, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${localStorage.getItem(TOKEN)}`,
+    },
+    body: body && JSON.stringify(body),
+  })
+  if (!res.ok) throw new Error(res.status)
+}
+
+export async function getAllQuestions() {
+  const size = await getSize()
+  return Promise.all(Array.from({ length: size }, (_, i) => getQuestion(i + 1)))
+}
+
+// une question qui a déjà un id est modifiée, sinon elle est créée
+export function saveQuestion(question) {
+  return question.id
+    ? adminCall(`/questions/${question.id}`, 'PUT', question)
+    : adminCall('/questions', 'POST', question)
+}
+
+export const deleteQuestion = (id) => adminCall(`/questions/${id}`, 'DELETE')
